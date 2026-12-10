@@ -1,0 +1,70 @@
+{
+  "id": "sierra-broadband",
+  "title": "Coverage map for a grant",
+  "company": "Sierra County Broadband Office",
+  "difficulty": "medium",
+  "persona": {
+    "name": "Luis Herrera",
+    "role": "Broadband Program Manager",
+    "personality": "Earnest, understaffed, and anxious about the deadline. Talks about the map because that is what the commissioner asked for. Not technical, and embarrassed when he does not know a data detail.",
+    "speakingStyle": "Conversational and a little rushed. Says we a lot. Avoids jargon and goes quiet when asked for methodology."
+  },
+  "opening": "We need a better coverage map. The commissioner wants it in the grant application, and what we have now looks unfinished.",
+  "statedProblem": "The county needs a better broadband coverage map for a grant application.",
+  "realProblem": "FCC coverage data shows most of the county as served, but residents and spot checks say many addresses are unserved or underserved. The grant path is a challenge process that needs defensible address-level evidence, not a nicer map. The filing deadline is five weeks out.",
+  "facts": [
+    {
+      "id": "f1",
+      "fact": "The FCC National Broadband Map shows the county as largely served. Complaint logs and a small set of speed tests show many of those same addresses cannot get the claimed service.",
+      "unlockIf": "The candidate asks whether FCC or provider coverage matches what residents actually get, or what evidence exists that the official map is wrong.",
+      "importance": "critical"
+    },
+    {
+      "id": "f2",
+      "fact": "The funding path is a state challenge to the FCC map. The state will not score a prettier map. It requires address-level evidence that service is unavailable.",
+      "unlockIf": "The candidate asks what the grant or challenge process actually requires, or what the map will be used for in the application.",
+      "importance": "critical"
+    },
+    {
+      "id": "f3",
+      "fact": "The challenge filing deadline is five weeks from today. Missing it means waiting for the next cycle.",
+      "unlockIf": "The candidate asks about the timeline, the deadline, or what happens if the submission slips.",
+      "importance": "critical"
+    },
+    {
+      "id": "f4",
+      "fact": "The office has a partial address list from the assessor and 911, but it has not been matched to provider coverage claims.",
+      "unlockIf": "The candidate asks what address or GIS data the county already has, or whether an address list exists.",
+      "importance": "useful"
+    },
+    {
+      "id": "f5",
+      "fact": "A consultant delivered a visual map last year. The state rejected it because there was no documented evidence method behind the unserved claims.",
+      "unlockIf": "The candidate asks what has already been tried, or why a previous map or submission failed.",
+      "importance": "useful"
+    },
+    {
+      "id": "f6",
+      "fact": "The broadband office is Luis and one coordinator. There is no GIS engineer on staff, and county IT will not take new work before the deadline.",
+      "unlockIf": "The candidate asks about staff capacity, who would build the map, or what county IT can take on.",
+      "importance": "useful"
+    },
+    {
+      "id": "f7",
+      "fact": "The county commissioner gets weekly calls from residents who were told they are served and cannot get a connection.",
+      "unlockIf": "The candidate asks about political pressure, constituent complaints, or who is hearing from residents.",
+      "importance": "minor"
+    }
+  ],
+  "curveball": {
+    "trigger": "After the candidate proposes a plan during scoping.",
+    "message": "The state just sent a notice. They changed the evidence format. Spreadsheets of speed tests are no longer enough. They want the new address-level template, and they did not move the deadline.",
+    "newConstraint": "Evidence must be submitted in the state's new address-level template. The deadline does not move. A visual map or a flat speed-test spreadsheet will be rejected."
+  },
+  "exec": {
+    "name": "Ruth Calder",
+    "role": "County commissioner",
+    "caresAbout": ["winning the funding", "constituent complaints", "not missing the deadline"]
+  },
+  "idealApproach": "Stop polishing a coverage map. Build a defensible challenge file: match the address list to provider claims, attach evidence that meets the state's standard, and export that file in the required template. Prioritize addresses that can be documented inside five weeks. When the template changes, keep the evidence and only change the export."
+}
