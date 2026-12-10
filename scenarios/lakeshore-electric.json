@@ -1,0 +1,70 @@
+{
+  "id": "lakeshore-electric",
+  "title": "AI for billing questions",
+  "company": "Lakeshore Electric",
+  "difficulty": "hard",
+  "persona": {
+    "name": "Helen Cho",
+    "role": "General Manager",
+    "personality": "Impatient with vendors who pitch generic AI, and careful not to promise something InfoSec will reject. Direct with customers, terse with consultants.",
+    "speakingStyle": "Plain speech. Talks about customers and bills. Does not volunteer system or policy details unless asked directly."
+  },
+  "opening": "We need an AI chatbot for billing questions. The front desk is underwater, and I keep hearing this is how other utilities handle it.",
+  "statedProblem": "The front desk is overwhelmed, and the general manager wants an AI chatbot to answer billing questions.",
+  "realProblem": "Billing data is split between a legacy customer-information system and staff spreadsheets, and the two do not match. Wrong bills drive most of the calls. InfoSec also will not let customer data go to a vendor cloud until that vendor passes a security review, and no chatbot vendor has passed one. A chatbot on top of the current data would answer from conflicting sources.",
+  "facts": [
+    {
+      "id": "f1",
+      "fact": "The utility has about 48,000 active accounts. Billing calls are handled by six people at the front desk, not a separate support team.",
+      "unlockIf": "The candidate asks how many accounts or customers the utility serves, or how the front desk is staffed.",
+      "importance": "minor"
+    },
+    {
+      "id": "f2",
+      "fact": "Bills are produced in a 15-year-old on-prem customer information system, then clerks correct many of them in shared spreadsheets. The two sources are not reconciled.",
+      "unlockIf": "The candidate asks where billing data lives, how a bill is produced, or which systems hold account balances.",
+      "importance": "critical"
+    },
+    {
+      "id": "f3",
+      "fact": "Most calls are about a balance that does not match what the customer was told, or a bill that looks wrong after a meter or payment-plan adjustment. Very few calls are about how to pay.",
+      "unlockIf": "The candidate asks what customers actually call about, the top call reasons, or whether the problem is payment questions versus incorrect bills.",
+      "importance": "critical"
+    },
+    {
+      "id": "f4",
+      "fact": "Call volume jumped after last spring's rate change. Accounts adjusted by hand in the spreadsheet have a much higher error rate than accounts left in the legacy system.",
+      "unlockIf": "The candidate asks when calls increased, whether something changed recently, or what the error rate looks like.",
+      "importance": "useful"
+    },
+    {
+      "id": "f5",
+      "fact": "Staff answer from memory and the spreadsheet. They open the legacy system only when a customer disputes a figure, and the two often disagree.",
+      "unlockIf": "The candidate asks how staff answer billing questions today, or which system they look at during a call.",
+      "importance": "useful"
+    },
+    {
+      "id": "f6",
+      "fact": "InfoSec policy bars sending customer billing data to a vendor until that vendor passes a security review. No chatbot vendor is on the approved list, and a review takes months.",
+      "unlockIf": "The candidate asks about data residency, cloud policy, vendor constraints, or where customer data is allowed to go.",
+      "importance": "critical"
+    },
+    {
+      "id": "f7",
+      "fact": "Helen cannot approve a software contract on her own. The CFO signs anything above a small operational threshold, and IT reports to the CFO's operations group.",
+      "unlockIf": "The candidate asks who approves spending, who owns the IT decision, or whether the general manager can sign a vendor contract.",
+      "importance": "useful"
+    }
+  ],
+  "curveball": {
+    "trigger": "After the candidate proposes a plan during scoping.",
+    "message": "InfoSec just closed the review. They were clear: customer billing data stays on our own infrastructure. If your plan needs a vendor cloud, it will not pass.",
+    "newConstraint": "All customer and billing data must stay on infrastructure Lakeshore Electric controls. A vendor cloud, including a private region, is not allowed."
+  },
+  "exec": {
+    "name": "Robert Ellis",
+    "role": "Chief Financial Officer",
+    "caresAbout": ["cost", "customer trust", "keeping billing data in-house"]
+  },
+  "idealApproach": "Do not start with a cloud chatbot. Reconcile the legacy system and the spreadsheets into one source of truth on the utility's own infrastructure, then consider a small locally hosted lookup tool over the cleaned data. Measure fewer billing disputes before measuring chatbot deflection. The CFO has to accept both the hosting and the cost."
+}

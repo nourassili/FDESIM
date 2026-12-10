@@ -1,0 +1,70 @@
+{
+  "id": "highline-broadband",
+  "title": "Coverage map for an expansion",
+  "company": "Highline Broadband",
+  "difficulty": "medium",
+  "persona": {
+    "name": "Luis Herrera",
+    "role": "Director of Network Expansion",
+    "personality": "Earnest, understaffed, and anxious about the deadline. Talks about the map because that is what the CEO asked for. Not deeply technical, and embarrassed when he does not know a data detail.",
+    "speakingStyle": "Conversational and a little rushed. Says we a lot. Avoids jargon and goes quiet when asked for methodology."
+  },
+  "opening": "We need a better coverage map. The CEO wants it in the expansion plan, and what we have now looks unfinished.",
+  "statedProblem": "The company needs a better coverage map for a network expansion plan.",
+  "realProblem": "Published coverage data shows most of the region as served, but customers and spot checks say many addresses still cannot get reliable service. The expansion case needs defensible address-level evidence of those gaps, not a nicer map. The funding window closes in five weeks.",
+  "facts": [
+    {
+      "id": "f1",
+      "fact": "The public coverage map shows the region as largely served. Complaint logs and a small set of speed tests show many of those same addresses cannot get the claimed service.",
+      "unlockIf": "The candidate asks whether the published coverage matches what customers actually get, or what evidence exists that the official map is wrong.",
+      "importance": "critical"
+    },
+    {
+      "id": "f2",
+      "fact": "The expansion depends on an outside funding application. The funder will not score a prettier map. It requires address-level evidence that service is unavailable.",
+      "unlockIf": "The candidate asks what the expansion or funding application actually requires, or what the map will be used for.",
+      "importance": "critical"
+    },
+    {
+      "id": "f3",
+      "fact": "The application deadline is five weeks from today. Missing it means waiting for the next funding window.",
+      "unlockIf": "The candidate asks about the timeline, the deadline, or what happens if the submission slips.",
+      "importance": "critical"
+    },
+    {
+      "id": "f4",
+      "fact": "The team has a partial address list from sales and install records, but it has not been matched to the published coverage claims.",
+      "unlockIf": "The candidate asks what address or map data the company already has, or whether an address list exists.",
+      "importance": "useful"
+    },
+    {
+      "id": "f5",
+      "fact": "A consultant delivered a visual map last year. The funder rejected it because there was no documented evidence method behind the unserved claims.",
+      "unlockIf": "The candidate asks what has already been tried, or why a previous map or submission failed.",
+      "importance": "useful"
+    },
+    {
+      "id": "f6",
+      "fact": "The expansion team is Luis and one analyst. There is no dedicated GIS engineer, and the network engineering group will not take new work before the deadline.",
+      "unlockIf": "The candidate asks about staff capacity, who would build the map, or what engineering can take on.",
+      "importance": "useful"
+    },
+    {
+      "id": "f7",
+      "fact": "The CEO gets weekly notes about customers who were told an address is served and then could not get a connection.",
+      "unlockIf": "The candidate asks about customer complaints, executive pressure, or who is hearing from customers.",
+      "importance": "minor"
+    }
+  ],
+  "curveball": {
+    "trigger": "After the candidate proposes a plan during scoping.",
+    "message": "The funder just sent a notice. They changed the evidence format. Spreadsheets of speed tests are no longer enough. They want the new address-level template, and they did not move the deadline.",
+    "newConstraint": "Evidence must be submitted in the funder's new address-level template. The deadline does not move. A visual map or a flat speed-test spreadsheet will be rejected."
+  },
+  "exec": {
+    "name": "Ruth Calder",
+    "role": "Chief Executive Officer",
+    "caresAbout": ["winning the expansion funding", "customer complaints", "not missing the deadline"]
+  },
+  "idealApproach": "Stop polishing a coverage map. Build a defensible evidence file: match the address list to published coverage claims, attach evidence that meets the funder's standard, and export that file in the required template. Prioritize addresses that can be documented inside five weeks. When the template changes, keep the evidence and only change the export."
+}
