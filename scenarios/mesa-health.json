@@ -1,0 +1,70 @@
+{
+  "id": "mesa-health",
+  "title": "Discharge dashboards",
+  "company": "Mesa Health",
+  "difficulty": "medium",
+  "persona": {
+    "name": "Dana Okonkwo",
+    "role": "Director of Care Operations",
+    "personality": "Busy, slightly defensive, and vague about numbers. Protective of her team and tired of being blamed when the dashboard is wrong.",
+    "speakingStyle": "Short sentences. Uses operational language. Deflects when asked for exact figures and says she would have to pull the report."
+  },
+  "opening": "Thanks for making time. Our discharge dashboard is slow, and leadership is on me about it. We need it fixed before the next board pack.",
+  "statedProblem": "The discharge dashboard is slow, and leadership wants it fixed before the next board pack.",
+  "realProblem": "Billing, nursing, and case management each define discharge differently, so the dashboard shows conflicting numbers and nobody trusts it. Speed is the complaint Dana leads with because she cannot get the three groups to agree. The CFO, not Dana, is the person who can force a single definition and fund the work.",
+  "facts": [
+    {
+      "id": "f1",
+      "fact": "Page load is about four seconds on the nightly warehouse extract. Nursing says that is fine. Dana calls it slow because the fight is the numbers, not the wait.",
+      "unlockIf": "The candidate asks what slow means in practice, for a measured load time, or whether users are actually waiting on the page.",
+      "importance": "useful"
+    },
+    {
+      "id": "f2",
+      "fact": "Billing counts a discharge when the claim is posted, nursing when the patient leaves the bed, and case management when placement is confirmed. The same day can differ by 30 to 40 patients.",
+      "unlockIf": "The candidate asks how each team defines discharge, or why the numbers disagree across billing, nursing, and case management.",
+      "importance": "critical"
+    },
+    {
+      "id": "f3",
+      "fact": "In the Monday ops huddle people argue whose number is right, then ignore the dashboard for the rest of the week. Trust, not latency, is why it goes unused.",
+      "unlockIf": "The candidate asks whether people trust the numbers, what happens when the figures conflict, or how the dashboard is actually used in meetings.",
+      "importance": "critical"
+    },
+    {
+      "id": "f4",
+      "fact": "Dana does not own the budget. The CFO, Priya Shah, approves analytics work and is the person leadership listens to on this metric.",
+      "unlockIf": "The candidate asks who approves the budget, who the decision maker is, or who has to sign off.",
+      "importance": "critical"
+    },
+    {
+      "id": "f5",
+      "fact": "A BI consultant was hired last year and added more charts. Adoption fell after that. Nothing was done about the definition of discharge.",
+      "unlockIf": "The candidate asks what has already been tried, or about a previous dashboard or BI project.",
+      "importance": "useful"
+    },
+    {
+      "id": "f6",
+      "fact": "Internal audit last quarter flagged inconsistent discharge reporting and asked for one documented definition before the next review.",
+      "unlockIf": "The candidate asks about audits, compliance findings, or regulatory pressure on the discharge metric.",
+      "importance": "useful"
+    },
+    {
+      "id": "f7",
+      "fact": "Dana's analytics pod is four people. They maintain the extract and do not have a data modeler free this quarter.",
+      "unlockIf": "The candidate asks about team size, who maintains the dashboard, or how much capacity is available.",
+      "importance": "minor"
+    }
+  ],
+  "curveball": {
+    "trigger": "After the candidate proposes a plan during scoping.",
+    "message": "I just got off a call with Compliance. They say patient-level discharge data cannot leave the on-prem warehouse. Whatever you were thinking of hosting outside, that is off the table.",
+    "newConstraint": "Patient-level data must stay in the on-prem warehouse. No cloud warehouse and no vendor SaaS that copies row-level records off site."
+  },
+  "exec": {
+    "name": "Priya Shah",
+    "role": "Chief Financial Officer",
+    "caresAbout": ["cost", "audit risk", "whether leadership can trust one number"]
+  },
+  "idealApproach": "Do not rebuild the dashboard for speed. Get billing, nursing, and case management to agree on one discharge definition, publish it with a data dictionary, and compute that single metric inside the on-prem warehouse. The CFO has to sign off on the definition and the audit trail. A definition workshop and one trusted number come before any new tooling."
+}
